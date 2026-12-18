@@ -31,12 +31,12 @@ Default output is `[prefix][base][phase]`. Compose with flags:
 
 ```bash
 bump print [BUMPFILE]
-bump p --only base
+bump p --only base                             # every base key, no prefix or phase
 bump print --without prefix
 bump print --with suffix
 bump print --with timestamp
 bump print --full                              # all components
-bump print --semver                            # first three base keys only
+bump print --semver                            # first three base keys, no prefix or phase
 bump print --label DEV                         # inject at [label].position
 bump print --without prefix --with suffix      # flags stack
 ```
@@ -167,7 +167,7 @@ sed -i "s|REPLACE_ME|$(bump print --without prefix)|g" somefile
 git commit -m "chore(release): $(bump p)"
 
 # Export for downstream tools
-export APP_VERSION="$(bump print --semver --only base)"
+export APP_VERSION="$(bump print --semver)"
 ```
 
 ### CMake
@@ -180,7 +180,7 @@ execute_process(
 project("your-app" VERSION ${VERSION} LANGUAGES CXX C)
 ```
 
-CMake expects numeric `MAJOR.MINOR.PATCH`; use `--semver` or `--semver --without phase` depending on your state.
+CMake expects numeric `MAJOR.MINOR.PATCH`. `--semver` prints the first three base keys with no prefix or phase.
 
 ### Makefile
 
@@ -207,12 +207,14 @@ bump print --without prefix --with suffix   # base+phase+git sha, no v prefix
 
 ### SemVer-aware tooling
 
-When your bumpfile has more than three base keys, trim for tools that expect `X.Y.Z`:
+With a longer base such as `v1.2.3.4-beta.1`:
 
 ```bash
-bump print --semver              # v1.2.3 from a longer base
-bump print --semver --only base  # 1.2.3 — no prefix, for Cargo.toml via bump update
+bump print --only base    # 1.2.3.4 — every base key
+bump print --semver       # 1.2.3 — first three base keys
 ```
+
+Both leave off the prefix and the phase. `--semver --only base` prints the same string as `--semver`; `--only base` does not restore the later keys.
 
 `bump update Cargo.toml` strips the prefix automatically; use `--semver` when hand-wiring other tools.
 

@@ -14,7 +14,7 @@ prefix = "v"
 delimiter = "."
 major = 9
 minor = 3
-patch = 0
+patch = 1
 
 [phase]
 separator = "-"
@@ -31,7 +31,7 @@ separator = "+"
 
 [timestamp]
 format = "%Y-%m-%d %H:%M:%S %Z"
-last = "2026-11-14 15:00:02 UTC"
+last = "2026-12-18 22:22:38 UTC"
 
 # printed label: shown but never tracked, useful injecting dynamic values
 #  - position: "before-prefix", "after-prefix",

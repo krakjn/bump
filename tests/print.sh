@@ -47,7 +47,7 @@ section "Mixed compose (date keys padded)"
 
 setup_mixed
 assert_eq "print/mixed" "v2020.2.01.9" p
-assert_eq "print/mixed/semver" "v2020.2.01" p --semver
+assert_eq "print/mixed/semver" "2020.2.01" p --semver
 assert_eq "print/mixed/semver-only-base" "2020.2.01" p --semver --only base
 
 section "Print suffix requires git"

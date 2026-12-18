@@ -100,7 +100,7 @@ fn print_args() -> Vec<Arg> {
             .long("semver")
             .action(clap::ArgAction::SetTrue)
             .display_order(2)
-            .help("Print first three base components (semver-compatible)"),
+            .help("Print the first three base components, no prefix"),
         Arg::new("with")
             .long("with")
             .value_name("OPTION")

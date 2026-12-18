@@ -120,7 +120,7 @@ beta = 3
 ```bash
 bump alpha    # increments alpha, zeroes later custom keys; date keys sync to UTC (phase cleared)
 bump print    # e.g. v2026.2.02.0
-bump print --semver   # first three keys: v2026.2.02
+bump print --semver   # first three keys, no prefix: 2026.2.02
 ```
 
 Useful for product.release.hotfix schemes without SemVer names:
@@ -221,9 +221,9 @@ jobs:
 All print commands emit **without a trailing newline** — safe for shell substitution and `OUTPUT_VARIABLE` in CMake.
 
 ```bash
-bump print --only base              # numeric base only
+bump print --only base              # every base key, no prefix or phase
 bump print --without prefix         # base + phase, no leading v
-bump print --semver                 # first three base keys
+bump print --semver                 # first three base keys, no prefix or phase
 bump print --full                   # everything including suffix + timestamp
 bump print --with suffix            # needs git checkout
 bump print --label "$BUILD_ID"

@@ -148,7 +148,7 @@ impl Components {
     fn default(version: &Version, selection: &PrintSelection) -> Result<Self, BumpError> {
         Ok(Self {
             prefix: Field {
-                active: true,
+                active: !selection.semver,
                 value: version.prefix.clone(),
             },
             base: Field {
@@ -156,7 +156,7 @@ impl Components {
                 value: base(version, selection.semver),
             },
             phase: Field {
-                active: true,
+                active: !selection.semver,
                 value: phase(version),
             },
             suffix: Field {
@@ -367,7 +367,7 @@ mod tests {
                 semver: true,
                 ..PrintSelection::default()
             },
-            "v2026.3.04",
+            "2026.3.04",
         );
     }
 
@@ -385,7 +385,7 @@ mod tests {
     }
 
     #[test]
-    fn semver_keeps_prefix_and_phase() {
+    fn semver_strips_prefix_and_phase() {
         let mut version = mixed_version();
         version.phase.name = "beta".to_string();
         version.phase.distance = 1;
@@ -395,7 +395,7 @@ mod tests {
                 semver: true,
                 ..PrintSelection::default()
             },
-            "v2026.3.04-beta.1",
+            "2026.3.04",
         );
     }
 
@@ -409,7 +409,7 @@ mod tests {
                 semver: true,
                 ..PrintSelection::default()
             },
-            "v-2.9",
+            "2.9",
         );
     }
 
